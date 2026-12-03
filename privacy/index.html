@@ -15,41 +15,26 @@
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#000000" />
 
-    <link rel="stylesheet" href="/style.css?v=41" />
+    <link rel="stylesheet" href="/style.css?v=50" />
   </head>
 
   <body class="legalPage">
+    <a class="skip" href="#main">Skip to content</a>
 
-    <div class="env" aria-hidden="true">
-      <div class="env-media">
-        <video class="env-video" autoplay muted loop playsinline preload="auto">
-          <source src="/hero-loop.mp4" type="video/mp4; codecs=avc1.4d401f" />
-        </video>
-      </div>
-      <div class="env-weather">
-        <div class="env-mist env-mist-a"></div>
-        <div class="env-mist env-mist-b"></div>
-      </div>
-      <div class="env-veil"></div>
-    </div>
+    <header class="top">
+      <a class="brand" href="/" aria-label="Sidechain home">
+        <img src="/logo.svg" width="34" height="34" alt="" />
+        <span>Sidechain</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/consultancy/">Consultancy</a>
+        <a href="/production/">Production</a>
+        <a href="/crew/">Crew</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </header>
 
-    <a class="backHome" href="/" aria-label="Back to the Sidechain home page">
-      <img class="backMark" src="/logo.svg" width="40" height="40" alt="" />
-      <span class="backWord">Sidechain</span>
-    </a>
-
-
-    <!-- Read-and-leave pages get a way out at the top right. It falls back to
-         the closing section of the home page, but if you arrived from
-         somewhere on this site it takes you back exactly there. Escape works
-         too. -->
-    <a class="closeX" href="/#close" aria-label="Close and go back">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M5 5 L19 19 M19 5 L5 19" />
-      </svg>
-    </a>
-
-    <main class="legal">
+    <main id="main" class="legal">
       <header class="legalHead">
         <p class="chLabel">
           <span class="chRule"></span>
@@ -122,38 +107,14 @@
       </footer>
     </main>
 
-    <script>
-      // Back to where they actually came from, when that was this site.
-      (function () {
-        var x = document.querySelector('.closeX');
-        if (!x) return;
+    <footer class="foot">
+      <p>Sidechain is a trading name of Sound Waves CommV &middot; Herk-de-Stad, Belgium</p>
+      <nav aria-label="Footer">
+        <a href="/contact/">Contact</a>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </footer>
 
-        function leave(e) {
-          var from = document.referrer;
-          if (from && from.indexOf(location.origin) === 0 && history.length > 1) {
-            if (e) e.preventDefault();
-            history.back();
-          }
-        }
-
-        x.addEventListener('click', leave);
-        document.addEventListener('keydown', function (e) {
-          if (e.key !== 'Escape') return;
-          if (document.referrer.indexOf(location.origin) === 0 && history.length > 1) history.back();
-          else location.href = '/#close';
-        });
-      }());
-
-      (function () {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          document.documentElement.classList.add('is-still');
-          return;
-        }
-        var v = document.querySelector('.env-video');
-        if (!v) return;
-        v.playbackRate = 0.55;
-        v.play().catch(function () {});
-      }());
-    </script>
   </body>
 </html>

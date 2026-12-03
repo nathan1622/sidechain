@@ -22,7 +22,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#000000" />
 
-    <link rel="stylesheet" href="/style.css?v=41" />
+    <link rel="stylesheet" href="/style.css?v=50" />
 
     <script type="application/ld+json">
       {
@@ -47,33 +47,22 @@
   </head>
 
   <body>
+    <a class="skip" href="#main">Skip to content</a>
 
-    <!-- Same environment as the home page: the landscape does not restart or
-         change when you cross to this page. -->
-    <div class="env" aria-hidden="true">
-      <div class="env-media">
-        <video class="env-video" autoplay muted loop playsinline preload="auto">
-          <source src="/hero-loop.mp4" type="video/mp4; codecs=avc1.4d401f" />
-        </video>
-      </div>
+    <header class="top">
+      <a class="brand" href="/" aria-label="Sidechain home">
+        <img src="/logo.svg" width="34" height="34" alt="" />
+        <span>Sidechain</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/consultancy/">Consultancy</a>
+        <a href="/production/">Production</a>
+        <a href="/crew/">Crew</a>
+        <a href="/contact/" aria-current="page">Contact</a>
+      </nav>
+    </header>
 
-      <div class="env-weather">
-        <div class="env-mist env-mist-a"></div>
-        <div class="env-mist env-mist-b"></div>
-      </div>
-
-      <div class="env-veil"></div>
-    </div>
-
-
-    <!-- Pinned to the corner rather than sitting in the content: it is the
-         way back, not part of what this page says. -->
-    <a class="backHome" href="/" aria-label="Back to the Sidechain home page">
-      <img class="backMark" src="/logo.svg" width="40" height="40" alt="" />
-      <span class="backWord">Sidechain</span>
-    </a>
-
-    <main class="scroll">
+    <main id="main" class="scroll">
       <section class="ch ch-contact">
         <div class="chInner">
 
@@ -130,6 +119,15 @@
         </div>
       </section>
     </main>
+
+    <footer class="foot">
+      <p>Sidechain is a trading name of Sound Waves CommV &middot; Herk-de-Stad, Belgium</p>
+      <nav aria-label="Footer">
+        <a href="/contact/">Contact</a>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </footer>
 
     <script>
       // ── Message form ────────────────────────────────────────────────
@@ -195,18 +193,6 @@
         });
       }());
 
-      // The landscape only needs to breathe here; there is nothing to scroll
-      // through, so the page carries no scroll coupling.
-      (function () {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          document.documentElement.classList.add('is-still');
-          return;
-        }
-        var video = document.querySelector('.env-video');
-        if (!video) return;
-        video.playbackRate = 0.55;
-        video.play().catch(function () {});
-      }());
     </script>
   </body>
 </html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Source of og-card.png. Serve the repo root, then:
+     Chrome --headless=old --window-size=1200,630 --screenshot=og-card.png http://localhost:8000/_tools/og-card.html -->
+<meta charset="utf-8" />
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; background: #000; color: #fff; overflow: hidden;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .art { position: absolute; right: -60px; top: 20px; width: 640px; opacity: .55; }
+  .txt { position: absolute; left: 80px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+  .brand { display: flex; align-items: center; gap: 22px; }
+  .brand img { width: 70px; filter: invert(1); }
+  .brand span { font-weight: 700; font-size: 34px; letter-spacing: .36em; }
+  p { font-size: 40px; line-height: 1.2; letter-spacing: -.01em; margin: 44px 0 0; max-width: 560px; }
+</style>
+<img class="art" src="/img/coverage-plan.svg" alt="" />
+<div class="txt">
+  <div class="brand"><img src="/logo.svg" alt="" /><span>SIDECHAIN</span></div>
+  <p>Live sound production and audio consultancy</p>
+</div>
