@@ -171,30 +171,6 @@ def coverage_plan():
     svg('coverage-plan.svg', w, h, b, 'Level contours over an audience area, plan view')
 
 
-def noise_plan():
-    w, h = 1200, 640
-    box = (-130, -128, 350, 128)
-    src = rig(0, 0, 0, 12)
-    m = lambda x, y: ((x - box[0]) / (box[2] - box[0]) * w, (y - box[1]) / (box[3] - box[1]) * h)
-    b = contour_paths(src, box, (w, h), 12, 3, top=level(25, 0, src), heavy=6)
-    site = [(-60, -70), (100, -85), (140, -15), (125, 70), (15, 85), (-70, 50)]
-    b.append('<path d="%s" stroke-dasharray="10 6" stroke-opacity=".75" stroke-width="1.3"/>'
-             % P([m(*p) for p in site], True))
-    a, c = m(-16, -9), m(0, 9)
-    b.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#fff" stroke="none"/>'
-             % (a[0], a[1], c[0] - a[0], c[1] - a[1]))
-    rnd = random.Random(7)
-    for gx, gy, n, rot in ((270, -70, 9, 12), (300, 55, 11, -8), (-95, -100, 4, 20),
-                           (60, 108, 5, 4), (190, 104, 5, -15)):
-        for _ in range(n):
-            x, y = m(gx + rnd.uniform(-38, 38), gy + rnd.uniform(-18, 18))
-            bw, bh = rnd.uniform(14, 26), rnd.uniform(10, 16)
-            b.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" transform="rotate(%.0f %.1f %.1f)" '
-                     'stroke-opacity=".85" stroke-width="1.2"/>'
-                     % (x, y, bw, bh, rot + rnd.uniform(-6, 6), x, y))
-    svg('noise-plan.svg', w, h, b, 'Level contours from a stage reaching houses around an event site', keep=False)
-
-
 def section():
     w, h = 1200, 560
     plane = lambda x: 470 - (x - 330) * 162 / 830
@@ -297,4 +273,4 @@ def transfer():
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    coverage_plan(); noise_plan(); section(); spectrum(); transfer()
+    coverage_plan(); section(); spectrum(); transfer()
