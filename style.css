@@ -163,9 +163,9 @@ figcaption { font-size: 13px; color: var(--muted2); margin-top: 12px; }
 .msg .btn { justify-self: start; margin-top: 6px; cursor: pointer; }
 .msg .btn[disabled] { opacity: .5; cursor: default; }
 .msgStatus { font-size: 15px; }
-.msgStatus:empty { display: none; }
 .msgStatus a, .msgBack { border-bottom: 1px solid rgba(255,255,255,.5); }
 .msgDone { color: var(--muted); }
+.msgDone:focus { outline: none; }
 .msgDoneTitle { display: block; color: #fff; font-size: 22px; margin-bottom: 6px; }
 .msgBack { justify-self: start; font-size: 15px; }
 

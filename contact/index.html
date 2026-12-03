@@ -22,7 +22,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#000000" />
 
-    <link rel="stylesheet" href="/style.css?v=50" />
+    <link rel="stylesheet" href="/style.css?v=51" />
 
     <script type="application/ld+json">
       {
@@ -71,9 +71,14 @@
           </h1>
 
           <!-- Posts by fetch and confirms in place: nobody leaves the page
-               and no mail client opens. Needs an access key in the script
-               below before it can actually send. -->
-          <form class="msg" id="msg" novalidate>
+               and no mail client opens. If the script does not run, the
+               form still posts to the same endpoint the plain way, which
+               is what method, action and the hidden fields are for. The
+               browser checks the required fields and the email address. -->
+          <form class="msg" id="msg" method="post" action="https://api.web3forms.com/submit">
+            <input type="hidden" name="access_key" value="48a53cae-e78b-4d18-bea0-d893c89e3eb8" />
+            <input type="hidden" name="subject" value="Message from sidechain.global" />
+            <input type="hidden" name="from_name" value="Sidechain website" />
             <div class="field">
               <label for="f-name">Name</label>
               <input id="f-name" name="name" type="text" autocomplete="name" required />
@@ -90,7 +95,7 @@
             </div>
 
             <!-- Bots fill this in; people never see it. -->
-            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" />
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
             <button class="btn" type="submit">Send</button>
             <p class="msgStatus" id="msgStatus" role="status" aria-live="polite"></p>
@@ -147,9 +152,15 @@
           var btn  = form.querySelector('button');
           var data = Object.fromEntries(new FormData(form).entries());
 
-          if (!data.name || !data.email || !data.message) {
+          // The browser has already checked required and the email format.
+          // What it lets through is a field holding only spaces.
+          var empty = ['name', 'email', 'message'].filter(function (k) {
+            return !String(data[k] || '').trim();
+          });
+          if (empty.length) {
             status.className = 'msgStatus is-warn';
             status.textContent = 'Name, email and a message, please.';
+            form.elements[empty[0]].focus();
             return;
           }
 
@@ -176,12 +187,15 @@
               // Answer in the register the site closes on, not a toast. The
               // details below the form stay put, so the way to reach anyone
               // is still on screen.
+              // The confirmation takes focus, so a keyboard or screen reader
+              // user is not left on a button that no longer exists.
               form.innerHTML =
-                '<p class="msgDone">' +
+                '<p class="msgDone" id="msgDone" role="status" tabindex="-1">' +
                 '<span class="msgDoneTitle">Message sent</span>' +
                 'You will hear back from hello@sidechain.global' +
                 '</p>' +
                 '<a class="msgBack" href="/#close">Back to Sidechain</a>';
+              document.getElementById('msgDone').focus();
             })
             .catch(function () {
               btn.disabled = false;
@@ -189,6 +203,7 @@
               status.innerHTML =
                 'That did not go through. Mail it to ' +
                 '<a href="mailto:hello@sidechain.global">hello@sidechain.global</a> instead.';
+              btn.focus();
             });
         });
       }());
