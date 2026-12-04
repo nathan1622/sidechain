@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640">
   <title>The Sidechain arch repeated outwards</title><defs>
-    <path id="arch" fill="none" stroke="#fff" stroke-width="2"
+    <path id="arch" fill="none" stroke-width="2"
           stroke-linecap="round" vector-effect="non-scaling-stroke"
           d="M23.29 95.19
              Q23.27 62.60 23.14 56.54
@@ -11,12 +11,12 @@
              Q77.67 62.55 77.72 95.14"/>
   </defs>
 
-  <use href="#arch" transform="translate(-282.4 -42) scale(17.5 5.8)" opacity=".40"/>
-  <use href="#arch" transform="translate(-166.4 -6) scale(15.2 5.4)" opacity=".47"/>
-  <use href="#arch" transform="translate(-50.4 30) scale(12.9 5)" opacity=".54"/>
-  <use href="#arch" transform="translate(65.5 66) scale(10.6 4.6)" opacity=".62"/>
-  <use href="#arch" transform="translate(181.5 102) scale(8.3 4.2)" opacity=".71"/>
-  <use href="#arch" transform="translate(297.5 138) scale(6 3.8)" opacity=".81"/>
-  <use href="#arch" transform="translate(413.4 174) scale(3.7 3.4)" opacity=".91"/>
-  <use href="#arch" transform="translate(514.3 210) scale(1.7 3)"/>
+  <use stroke="#FFC48A" href="#arch" transform="translate(-282.4 -42) scale(17.5 5.8)" opacity=".40"/>
+  <use stroke="#FFB57A" href="#arch" transform="translate(-166.4 -6) scale(15.2 5.4)" opacity=".47"/>
+  <use stroke="#FFA66A" href="#arch" transform="translate(-50.4 30) scale(12.9 5)" opacity=".54"/>
+  <use stroke="#FF975A" href="#arch" transform="translate(65.5 66) scale(10.6 4.6)" opacity=".62"/>
+  <use stroke="#FF884A" href="#arch" transform="translate(181.5 102) scale(8.3 4.2)" opacity=".71"/>
+  <use stroke="#FF7A2F" href="#arch" transform="translate(297.5 138) scale(6 3.8)" opacity=".81"/>
+  <use stroke="#FF7A2F" href="#arch" transform="translate(413.4 174) scale(3.7 3.4)" opacity=".91"/>
+  <use stroke="#FFFFFF" href="#arch" transform="translate(514.3 210) scale(1.7 3)"/>
 </svg>

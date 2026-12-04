@@ -33,10 +33,10 @@
 
       h1 {
         font-size: clamp(11px, 1.3vw, 13px);
-        font-weight: 400;
         letter-spacing: 0.30em;
         text-transform: uppercase;
-        color: rgba(255,255,255,.55);
+        font-weight: 600;
+        color: #FF7A2F;
         margin-bottom: 20px;
       }
 
@@ -52,12 +52,13 @@
         text-decoration: none;
         font-size: 14px;
         letter-spacing: 0.10em;
-        border-bottom: 1px solid rgba(255,255,255,.20);
+        border-bottom: 1px solid #FF7A2F;
         padding-bottom: 2px;
         transition: color .2s ease, border-bottom-color .2s ease;
       }
 
-      a:hover { color: #fff; border-bottom-color: rgba(255,255,255,.55); }
+      a:hover { color: #FF7A2F; }
+      a:focus-visible { outline: 2px solid #FF7A2F; outline-offset: 4px; }
     </style>
   </head>
   <body>
