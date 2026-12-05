@@ -26,7 +26,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#000000" />
 
-    <link rel="stylesheet" href="/style.css?v=52" />
+    <link rel="stylesheet" href="/style.css?v=53" />
 
     <script type="application/ld+json">
       {
@@ -69,7 +69,12 @@
     </header>
 
     <main id="main">
-      <section class="band">
+      <section class="band hero-band">
+        <picture class="hero-media">
+          <source type="image/avif" srcset="/img/hero-amber-1280.avif 1280w, /img/hero-amber-1836.avif 1836w" sizes="100vw" />
+          <source type="image/webp" srcset="/img/hero-amber-1280.webp 1280w, /img/hero-amber-1836.webp 1836w" sizes="100vw" />
+          <img src="/img/hero-amber-1836.jpg" srcset="/img/hero-amber-1280.jpg 1280w, /img/hero-amber-1836.jpg 1836w" sizes="100vw" width="1836" height="857" alt="" fetchpriority="high" />
+        </picture>
         <div class="wrap hero">
           <div>
             <h1>Live sound production and audio consultancy</h1>
@@ -80,9 +85,6 @@
             </div>
             <p class="note">Based in Belgium.</p>
           </div>
-          <figure>
-            <img src="/img/coverage-plan.svg" width="800" height="800" alt="Plan view of a stage with two loudspeaker hangs and a row of subwoofers. Level contours spread over the audience area, closest together near the stage." />
-          </figure>
         </div>
       </section>
 
